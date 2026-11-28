@@ -29,6 +29,70 @@ class TikTok3DTask(BaseTask):
 
 
 @dataclass
+class DataDomeSliderTask(BaseTask):
+    websiteURL: Optional[str] = None
+    captchaUrl: Optional[str] = None
+    userAgent: Optional[str] = None
+    proxy: Optional[str] = None
+    skipAssets: Optional[bool] = None
+
+    def __init__(self, url: Optional[str] = None, captcha_url: Optional[str] = None,
+                 user_agent: Optional[str] = None, proxy: Optional[str] = None,
+                 skip_assets: Optional[bool] = None):
+        super().__init__('DataDomeSliderTask')
+        self.websiteURL = url
+        self.captchaUrl = captcha_url
+        self.userAgent = user_agent
+        self.proxy = proxy
+        self.skipAssets = skip_assets
+
+
+@dataclass
+class DataDomeInterstitialTask(BaseTask):
+    websiteURL: Optional[str] = None
+    captchaUrl: Optional[str] = None
+    userAgent: Optional[str] = None
+    proxy: Optional[str] = None
+    skipAssets: Optional[bool] = None
+
+    def __init__(self, url: Optional[str] = None, captcha_url: Optional[str] = None,
+                 user_agent: Optional[str] = None, proxy: Optional[str] = None,
+                 skip_assets: Optional[bool] = None):
+        super().__init__('DataDomeInterstitialTask')
+        self.websiteURL = url
+        self.captchaUrl = captcha_url
+        self.userAgent = user_agent
+        self.proxy = proxy
+        self.skipAssets = skip_assets
+
+
+@dataclass
+class DataDomeTaskProxyLess(BaseTask):
+    websiteURL: str
+    ddjsKey: str
+    cid: Optional[str] = None
+    proxy: Optional[str] = None
+    profile: Optional[str] = None
+    serverHash: Optional[str] = None
+    bpc: Optional[int] = None
+    overrides: Optional[Dict[str, Any]] = None
+
+    def __init__(self, url: str, ddjs_key: str, cid: Optional[str] = None,
+                 proxy: Optional[str] = None, profile: Optional[str] = None,
+                 server_hash: Optional[str] = None, bpc: Optional[int] = None,
+                 overrides: Optional[Dict[str, Any]] = None):
+        super().__init__('DataDomeTaskProxyLess')
+        self.websiteURL = url
+        self.ddjsKey = ddjs_key
+        self.cid = cid
+        self.proxy = proxy
+        self.profile = profile
+        self.serverHash = server_hash
+        self.bpc = bpc
+        self.overrides = overrides
+
+
+@dataclass
 class ReCaptchaAndroidTaskProxyLess(BaseTask):
     appKey: str
     appPackageName: str
