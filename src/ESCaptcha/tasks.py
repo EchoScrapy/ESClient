@@ -29,6 +29,51 @@ class TikTok3DTask(BaseTask):
 
 
 @dataclass
+class AkamaiTaskProxyLess(BaseTask):
+    target_url: str
+    proxy: Optional[str] = None
+    akamai_js_url: Optional[str] = None
+    page_fp: Optional[str] = None
+    init_cookies: Optional[Dict[str, Any]] = None
+    referer: Optional[str] = None
+    abck_length_list: Optional[list] = None
+    sbsd_js_url: Optional[str] = None
+    diffcult: Optional[bool] = None
+    os: Optional[str] = None
+    engine: Optional[str] = None
+    ua: Optional[str] = None
+    region: Optional[str] = None
+    request: Optional[Dict[str, Any]] = None
+    includeResponseBody: Optional[bool] = None
+
+    def __init__(self, url: str, proxy: Optional[str] = None,
+                 akamai_js_url: Optional[str] = None, page_fp: Optional[str] = None,
+                 init_cookies: Optional[Dict[str, Any]] = None,
+                 referer: Optional[str] = None, abck_length_list: Optional[list] = None,
+                 sbsd_js_url: Optional[str] = None, diffcult: Optional[bool] = None,
+                 os: Optional[str] = None, engine: Optional[str] = None,
+                 ua: Optional[str] = None, region: Optional[str] = None,
+                 request: Optional[Dict[str, Any]] = None,
+                 include_response_body: Optional[bool] = None):
+        super().__init__('AkamaiTaskProxyLess')
+        self.target_url = url
+        self.proxy = proxy
+        self.akamai_js_url = akamai_js_url
+        self.page_fp = page_fp
+        self.init_cookies = init_cookies
+        self.referer = referer
+        self.abck_length_list = abck_length_list
+        self.sbsd_js_url = sbsd_js_url
+        self.diffcult = diffcult
+        self.os = os
+        self.engine = engine
+        self.ua = ua
+        self.region = region
+        self.request = request
+        self.includeResponseBody = include_response_body
+
+
+@dataclass
 class DataDomeSliderTask(BaseTask):
     websiteURL: Optional[str] = None
     captchaUrl: Optional[str] = None

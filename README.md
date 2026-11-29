@@ -67,7 +67,7 @@ Use the environment variables below instead of hardcoding local credentials:
 | DataDome | `DataDomeTaskProxyLess`, `DataDomeSliderTask`, `DataDomeInterstitialTask` |
 | TikTok | `TikTok3DTask` |
 | FriendlyCaptcha | `FriendlyCaptchaV1TaskProxyLess`, `FriendlyCaptchaTaskProxyLess` |
-| Tencent and AWS | `TencentSliderTaskProxyLess`, `AmazonWafTaskProxyLess` |
+| Tencent, AWS, and Akamai | `TencentSliderTaskProxyLess`, `AmazonWafTaskProxyLess`, `AkamaiTaskProxyLess` |
 | Images | `ImageToTextTask` |
 
 The server determines which task types are enabled and which targets are currently supported.
