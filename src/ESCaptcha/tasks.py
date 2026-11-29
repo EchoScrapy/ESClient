@@ -74,6 +74,67 @@ class AkamaiTaskProxyLess(BaseTask):
 
 
 @dataclass
+class KasadaCDTask(BaseTask):
+    ct: str
+    st: int
+    site: str
+    fc: Optional[str] = None
+    os: Optional[str] = None
+    engine: Optional[str] = None
+    ua: Optional[str] = None
+    region: Optional[str] = None
+
+    def __init__(self, ct: str, st: int, site: str, fc: Optional[str] = None,
+                 os: Optional[str] = None, engine: Optional[str] = None,
+                 ua: Optional[str] = None, region: Optional[str] = None):
+        super().__init__('KasadaCDTask')
+        self.ct = ct
+        self.st = st
+        self.site = site
+        self.fc = fc
+        self.os = os
+        self.engine = engine
+        self.ua = ua
+        self.region = region
+
+
+@dataclass
+class KasadaCTTaskProxyLess(BaseTask):
+    target_url: str
+    proxy: Optional[str] = None
+    protected_api_domain: Optional[str] = None
+    kasada_js_domain: Optional[str] = None
+    init_cookies: Optional[Dict[str, Any]] = None
+    os: Optional[str] = None
+    engine: Optional[str] = None
+    ua: Optional[str] = None
+    region: Optional[str] = None
+    request: Optional[Dict[str, Any]] = None
+    includeResponseBody: Optional[bool] = None
+
+    def __init__(self, url: str, proxy: Optional[str] = None,
+                 protected_api_domain: Optional[str] = None,
+                 kasada_js_domain: Optional[str] = None,
+                 init_cookies: Optional[Dict[str, Any]] = None,
+                 os: Optional[str] = None, engine: Optional[str] = None,
+                 ua: Optional[str] = None, region: Optional[str] = None,
+                 request: Optional[Dict[str, Any]] = None,
+                 include_response_body: Optional[bool] = None):
+        super().__init__('KasadaCTTaskProxyLess')
+        self.target_url = url
+        self.proxy = proxy
+        self.protected_api_domain = protected_api_domain
+        self.kasada_js_domain = kasada_js_domain
+        self.init_cookies = init_cookies
+        self.os = os
+        self.engine = engine
+        self.ua = ua
+        self.region = region
+        self.request = request
+        self.includeResponseBody = include_response_body
+
+
+@dataclass
 class DataDomeSliderTask(BaseTask):
     websiteURL: Optional[str] = None
     captchaUrl: Optional[str] = None

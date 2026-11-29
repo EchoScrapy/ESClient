@@ -65,6 +65,7 @@ Use the environment variables below instead of hardcoding local credentials:
 | Geetest | `GeeTestTaskProxyLess`, `GeeTestV4TaskProxyLess` |
 | Cloudflare | `CloudflareJsdTaskProxyLess`, `TurnstileTaskProxyLess` |
 | DataDome | `DataDomeTaskProxyLess`, `DataDomeSliderTask`, `DataDomeInterstitialTask` |
+| Kasada | `KasadaCTTaskProxyLess`, `KasadaCDTask` |
 | TikTok | `TikTok3DTask` |
 | FriendlyCaptcha | `FriendlyCaptchaV1TaskProxyLess`, `FriendlyCaptchaTaskProxyLess` |
 | Tencent, AWS, and Akamai | `TencentSliderTaskProxyLess`, `AmazonWafTaskProxyLess`, `AkamaiTaskProxyLess` |
@@ -91,6 +92,7 @@ Polls until the task is ready and returns its solution. It raises `SolverClientE
 - Turnstile widgets return `token`; challenge pages return `cf_clearance` with `user_agent`.
 - FriendlyCaptcha v1 uses `frc-captcha-solution`; v2 uses `frc-captcha-response`. Both client tasks return `solution["token"]`.
 - DataDome tasks return the `datadome` cookie value with its matching user agent.
+- Kasada CT returns verified `token`/`st` and cookies; Kasada CD returns a single-use `x-kpsdk-cd` proof. The Twitch integrity flow verifies protected acceptance.
 - TikTok 3D returns coordinates, verification payload metadata, and encrypted `edata`.
 - Tokens and cookies may be one-time, short-lived, IP-bound, or session-bound. Follow the target's requirements.
 
