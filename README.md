@@ -2,8 +2,6 @@
 
 `ESCaptcha` is the Python client package for EchoSolutions. It provides CapSolver-style task creation and result polling for the solvers supported by the server.
 
-Server repository: [EchoScrapy/EchoSolutions](https://github.com/EchoScrapy/EchoSolutions)
-
 ## Installation
 
 ```bash
@@ -44,3 +42,7 @@ print(solution["gRecaptchaResponse"])
 Task classes are available in `ESCaptcha.tasks` for reCAPTCHA v3, reCAPTCHA Android (`ReCaptchaAndroidTaskProxyLess`), TikTok 3D (`TikTok3DTask`), DataDome tags (`DataDomeTaskProxyLess`), DataDome Slider (`DataDomeSliderTask`), DataDome Interstitial (`DataDomeInterstitialTask`), ImageToText, AWS WAF, Tencent Slider, Geetest v3/v4, Cloudflare JSD, Cloudflare Turnstile (`TurnstileTaskProxyLess`), and FriendlyCaptcha v1/v2. Turnstile returns `token` for widgets or `cf_clearance` with `user_agent` for challenge pages. Use `FriendlyCaptchaV1TaskProxyLess` for the v1 `frc-captcha-solution` field and `FriendlyCaptchaTaskProxyLess` for v2 `frc-captcha-response`. Both return `solution["token"]`. The server determines which task types are supported.
 
 `get_task_result()` raises `SolverClientError` when the server reports a failed task instead of waiting until the polling timeout.
+
+## Contact
+
+[Telegram: @echo_developer](https://t.me/echo_developer)
