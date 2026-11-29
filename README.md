@@ -1,8 +1,18 @@
 # ESClient
 
-`ESCaptcha` is the Python client package for EchoSolutions. It provides CapSolver-style task creation and result polling for the solvers supported by the server.
+`ESCaptcha` is the Python client for EchoSolutions. It provides a small CapSolver-style API for creating solver tasks and polling their results.
+
+## Features
+
+- Simple `SolverClient` for task creation and polling.
+- Typed task classes through `ESCaptcha.tasks`.
+- Optional proxy and solver-specific settings where supported.
+- Clear errors when a task fails instead of an indefinite polling loop.
+- Python 3.10+ and only `requests` as an HTTP dependency.
 
 ## Installation
+
+Install directly from GitHub:
 
 ```bash
 python -m pip install git+https://github.com/EchoScrapy/ESClient.git
@@ -14,12 +24,13 @@ For local development:
 python -m pip install .
 ```
 
-## Usage
+## Quick start
 
-Set the client key and server URL, then create a task and poll for its solution:
+Set your client key and the EchoSolutions server URL, then create a task and wait for its solution:
 
 ```python
 import os
+
 from ESCaptcha.client import SolverClient
 from ESCaptcha.tasks import ReCaptchaV3TaskProxyLess
 
@@ -29,9 +40,9 @@ client = SolverClient(
 )
 
 task = ReCaptchaV3TaskProxyLess(
-    url="https://example.com/page",
-    site_key="SITE_KEY",
-    action="submit",
+    url="https://2captcha.com/demo/recaptcha-v3",
+    site_key="6LfB5_IbAAAAAMCtsjEHEHKqcB9iQocwwxTiihJu",
+    action="demo_action",
 )
 
 task_id = client.create_task(task.to_dict())
@@ -39,9 +50,49 @@ solution = client.get_task_result(task_id)
 print(solution["gRecaptchaResponse"])
 ```
 
-Task classes are available in `ESCaptcha.tasks` for reCAPTCHA v3, reCAPTCHA Android (`ReCaptchaAndroidTaskProxyLess`), TikTok 3D (`TikTok3DTask`), DataDome tags (`DataDomeTaskProxyLess`), DataDome Slider (`DataDomeSliderTask`), DataDome Interstitial (`DataDomeInterstitialTask`), ImageToText, AWS WAF, Tencent Slider, Geetest v3/v4, Cloudflare JSD, Cloudflare Turnstile (`TurnstileTaskProxyLess`), and FriendlyCaptcha v1/v2. Turnstile returns `token` for widgets or `cf_clearance` with `user_agent` for challenge pages. Use `FriendlyCaptchaV1TaskProxyLess` for the v1 `frc-captcha-solution` field and `FriendlyCaptchaTaskProxyLess` for v2 `frc-captcha-response`. Both return `solution["token"]`. The server determines which task types are supported.
+Use the environment variables below instead of hardcoding local credentials:
 
-`get_task_result()` raises `SolverClientError` when the server reports a failed task instead of waiting until the polling timeout.
+| Variable | Purpose |
+|---|---|
+| `SOLVER_API_KEY` | The `clientKey` issued by the server |
+| `SOLVER_BASE_URL` | Server origin, for example `http://127.0.0.1:8000` |
+
+## Supported task classes
+
+| Category | Task classes |
+|---|---|
+| reCAPTCHA | `ReCaptchaV3TaskProxyLess`, `ReCaptchaAndroidTaskProxyLess` |
+| Geetest | `GeeTestTaskProxyLess`, `GeeTestV4TaskProxyLess` |
+| Cloudflare | `CloudflareJsdTaskProxyLess`, `TurnstileTaskProxyLess` |
+| DataDome | `DataDomeTaskProxyLess`, `DataDomeSliderTask`, `DataDomeInterstitialTask` |
+| TikTok | `TikTok3DTask` |
+| FriendlyCaptcha | `FriendlyCaptchaV1TaskProxyLess`, `FriendlyCaptchaTaskProxyLess` |
+| Tencent and AWS | `TencentSliderTaskProxyLess`, `AmazonWafTaskProxyLess` |
+| Images | `ImageToTextTask` |
+
+The server determines which task types are enabled and which targets are currently supported.
+
+## Client API
+
+### `SolverClient(api_key=None, base_url=None)`
+
+Uses explicit arguments first, then `SOLVER_API_KEY` and `SOLVER_BASE_URL`. Raises `SolverClientError` when either required setting is missing.
+
+### `create_task(task.to_dict())`
+
+Creates a task and returns its task ID.
+
+### `get_task_result(task_id, timeout=120, interval=1.0)`
+
+Polls until the task is ready and returns its solution. It raises `SolverClientError` if the task fails or the timeout expires.
+
+## Result notes
+
+- Turnstile widgets return `token`; challenge pages return `cf_clearance` with `user_agent`.
+- FriendlyCaptcha v1 uses `frc-captcha-solution`; v2 uses `frc-captcha-response`. Both client tasks return `solution["token"]`.
+- DataDome tasks return the `datadome` cookie value with its matching user agent.
+- TikTok 3D returns coordinates, verification payload metadata, and encrypted `edata`.
+- Tokens and cookies may be one-time, short-lived, IP-bound, or session-bound. Follow the target's requirements.
 
 ## Contact
 
