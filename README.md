@@ -67,6 +67,7 @@ Use the environment variables below instead of hardcoding local credentials:
 | DataDome | `DataDomeTaskProxyLess`, `DataDomeSliderTask`, `DataDomeInterstitialTask` |
 | Kasada | `KasadaCTTaskProxyLess`, `KasadaCDTask` |
 | TikTok | `TikTok3DTask` |
+| Castle | `CastleAndroidTask` |
 | FriendlyCaptcha | `FriendlyCaptchaV1TaskProxyLess`, `FriendlyCaptchaTaskProxyLess` |
 | Tencent, AWS, and Akamai | `TencentSliderTaskProxyLess`, `AmazonWafTaskProxyLess`, `AkamaiTaskProxyLess` |
 | Images | `ImageToTextTask` |
@@ -94,6 +95,7 @@ Polls until the task is ready and returns its solution. It raises `SolverClientE
 - DataDome tasks return the `datadome` cookie value with its matching user agent.
 - Kasada CT returns verified `token`/`st` and cookies; Kasada CD returns a single-use `x-kpsdk-cd` proof. The Twitch integrity flow verifies protected acceptance.
 - TikTok 3D returns coordinates, verification payload metadata, and encrypted `edata`.
+- Castle Android returns a locally verified SDK 3.1.1 `token`, `clientId`, and ready-to-merge request `headers`; live Castle acceptance is unverified.
 - Tokens and cookies may be one-time, short-lived, IP-bound, or session-bound. Follow the target's requirements.
 
 ## Contact

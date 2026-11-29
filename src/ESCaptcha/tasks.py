@@ -29,6 +29,27 @@ class TikTok3DTask(BaseTask):
 
 
 @dataclass
+class CastleAndroidTask(BaseTask):
+    publishableKey: str
+    appName: str
+    appVersion: str
+    appBuild: Optional[str] = None
+    clientId: Optional[str] = None
+    device: Optional[Dict[str, Any]] = None
+
+    def __init__(self, publishable_key: str, app_name: str, app_version: str,
+                 app_build: Optional[str] = None, client_id: Optional[str] = None,
+                 device: Optional[Dict[str, Any]] = None):
+        super().__init__('CastleAndroidTask')
+        self.publishableKey = publishable_key
+        self.appName = app_name
+        self.appVersion = app_version
+        self.appBuild = app_build
+        self.clientId = client_id
+        self.device = device
+
+
+@dataclass
 class AkamaiTaskProxyLess(BaseTask):
     target_url: str
     proxy: Optional[str] = None
