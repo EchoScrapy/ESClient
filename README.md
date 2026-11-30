@@ -61,7 +61,7 @@ Use the environment variables below instead of hardcoding local credentials:
 
 | Category | Task classes |
 |---|---|
-| reCAPTCHA | `ReCaptchaV3TaskProxyLess`, `ReCaptchaAndroidTaskProxyLess` |
+| reCAPTCHA | `ReCaptchaV2TaskProxyLess`, `ReCaptchaV3TaskProxyLess`, `ReCaptchaAndroidTaskProxyLess` |
 | Geetest | `GeeTestTaskProxyLess`, `GeeTestV4TaskProxyLess` |
 | Cloudflare | `CloudflareJsdTaskProxyLess`, `TurnstileTaskProxyLess` |
 | DataDome | `DataDomeTaskProxyLess`, `DataDomeSliderTask`, `DataDomeInterstitialTask` |
@@ -90,6 +90,7 @@ Polls until the task is ready and returns its solution. It raises `SolverClientE
 
 ## Result notes
 
+- reCAPTCHA v2 returns `solution["gRecaptchaResponse"]`. The server handles checkbox and audio challenges; optional `user_agent`, `proxy`, and `model` settings control the request identity and local Whisper model.
 - Turnstile widgets return `token`; challenge pages return `cf_clearance` with `user_agent`.
 - FriendlyCaptcha v1 uses `frc-captcha-solution`; v2 uses `frc-captcha-response`. Both client tasks return `solution["token"]`.
 - DataDome tasks return the `datadome` cookie value with its matching user agent.

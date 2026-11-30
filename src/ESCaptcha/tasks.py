@@ -244,11 +244,18 @@ class ReCaptchaAndroidTaskProxyLess(BaseTask):
 class ReCaptchaV2TaskProxyLess(BaseTask):
     websiteURL: str
     websiteKey: str
+    userAgent: Optional[str] = None
+    proxy: Optional[str] = None
+    model: Optional[str] = None
 
-    def __init__(self, url: str, site_key: str):
+    def __init__(self, url: str, site_key: str, user_agent: Optional[str] = None,
+                 proxy: Optional[str] = None, model: Optional[str] = None):
         super().__init__('ReCaptchaV2TaskProxyLess')
         self.websiteURL = url
         self.websiteKey = site_key
+        self.userAgent = user_agent
+        self.proxy = proxy
+        self.model = model
 
 
 @dataclass
