@@ -70,6 +70,7 @@ Use the environment variables below instead of hardcoding local credentials:
 | Castle | `CastleAndroidTask` |
 | FriendlyCaptcha | `FriendlyCaptchaV1TaskProxyLess`, `FriendlyCaptchaTaskProxyLess` |
 | Tencent, AWS, and Akamai | `TencentSliderTaskProxyLess`, `AmazonWafTaskProxyLess`, `AkamaiTaskProxyLess` |
+| hCaptcha | `HCaptchaTaskProxyLess` |
 | Images | `ImageToTextTask` |
 
 The server determines which task types are enabled and which targets are currently supported.
@@ -93,6 +94,7 @@ Polls until the task is ready and returns its solution. It raises `SolverClientE
 - reCAPTCHA v2 returns `solution["gRecaptchaResponse"]`. The server handles checkbox and audio challenges; optional `user_agent`, `proxy`, and `model` settings control the request identity and local Whisper model.
 - Turnstile widgets return `token`; challenge pages return `cf_clearance` with `user_agent`.
 - FriendlyCaptcha v1 uses `frc-captcha-solution`; v2 uses `frc-captcha-response`. Both client tasks return `solution["token"]`.
+- hCaptcha uses `HCaptchaTaskProxyLess` and returns `solution["token"]` when the local clean-Node drag-drop solver accepts the current challenge.
 - DataDome tasks return the `datadome` cookie value with its matching user agent.
 - Kasada CT returns verified `token`/`st` and cookies; Kasada CD returns a single-use `x-kpsdk-cd` proof. The Twitch integrity flow verifies protected acceptance.
 - TikTok 3D returns coordinates, verification payload metadata, and encrypted `edata`.
